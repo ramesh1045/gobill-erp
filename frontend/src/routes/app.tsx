@@ -140,6 +140,7 @@ const groups: NavGroup[] = [
     label: "Admin",
     items: [
       { to: "/app/admin/activation-center", label: "Activation Center", icon: BadgeCheck },
+      { to: "/app/admin/dealer-approvals", label: "Dealer Approvals", icon: BadgeCheck },
       { to: "/app/admin/commission", label: "Commission Management", icon: Percent },
       { to: "/app/admin/banking", label: "Bank & Transfers", icon: Landmark },
       { to: "/app/admin/followups", label: "Follow-up Tracking", icon: CalendarClock },

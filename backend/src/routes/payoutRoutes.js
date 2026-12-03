@@ -1,5 +1,7 @@
 const express = require("express");
 const router = express.Router();
+// Approving and paying goes through /api/dealer-approvals.
+const approvals = require("../controllers/dealerApprovalsController");
 
 const {
   getAllPayouts,
@@ -23,9 +25,9 @@ router.get("/", getAllPayouts);
 router.get("/:id", getPayoutById);
 
 // Create payout
-router.post("/", createPayout);
+router.post("/", approvals.startPending, createPayout);
 
 // Update payout
-router.put("/:id", updatePayout);
+router.put("/:id", approvals.noStatusChange, updatePayout);
 
 module.exports = router;

@@ -76,6 +76,7 @@ import { Route as AppAdminAddonsRouteImport } from './routes/app.admin.addons'
 import { Route as AppAdminBankingRouteImport } from './routes/app.admin.banking'
 import { Route as AppAdminCodesRouteImport } from './routes/app.admin.codes'
 import { Route as AppAdminCommissionRouteImport } from './routes/app.admin.commission'
+import { Route as AppAdminDealerApprovalsRouteImport } from './routes/app.admin.dealer-approvals'
 import { Route as AppAdminFollowupsRouteImport } from './routes/app.admin.followups'
 import { Route as AppAdminLicensesRouteImport } from './routes/app.admin.licenses'
 import { Route as AppAdminOffersRouteImport } from './routes/app.admin.offers'
@@ -468,6 +469,11 @@ const AppAdminCommissionRoute = AppAdminCommissionRouteImport.update({
   path: '/admin/commission',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAdminDealerApprovalsRoute = AppAdminDealerApprovalsRouteImport.update({
+  id: '/admin/dealer-approvals',
+  path: '/admin/dealer-approvals',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppAdminFollowupsRoute = AppAdminFollowupsRouteImport.update({
   id: '/admin/followups',
   path: '/admin/followups',
@@ -826,6 +832,7 @@ export interface FileRoutesByFullPath {
   '/app/admin/banking': typeof AppAdminBankingRoute
   '/app/admin/codes': typeof AppAdminCodesRoute
   '/app/admin/commission': typeof AppAdminCommissionRoute
+  '/app/admin/dealer-approvals': typeof AppAdminDealerApprovalsRoute
   '/app/admin/followups': typeof AppAdminFollowupsRoute
   '/app/admin/licenses': typeof AppAdminLicensesRoute
   '/app/admin/offers': typeof AppAdminOffersRoute
@@ -944,6 +951,7 @@ export interface FileRoutesByTo {
   '/app/admin/banking': typeof AppAdminBankingRoute
   '/app/admin/codes': typeof AppAdminCodesRoute
   '/app/admin/commission': typeof AppAdminCommissionRoute
+  '/app/admin/dealer-approvals': typeof AppAdminDealerApprovalsRoute
   '/app/admin/followups': typeof AppAdminFollowupsRoute
   '/app/admin/licenses': typeof AppAdminLicensesRoute
   '/app/admin/offers': typeof AppAdminOffersRoute
@@ -1068,6 +1076,7 @@ export interface FileRoutesById {
   '/app/admin/banking': typeof AppAdminBankingRoute
   '/app/admin/codes': typeof AppAdminCodesRoute
   '/app/admin/commission': typeof AppAdminCommissionRoute
+  '/app/admin/dealer-approvals': typeof AppAdminDealerApprovalsRoute
   '/app/admin/followups': typeof AppAdminFollowupsRoute
   '/app/admin/licenses': typeof AppAdminLicensesRoute
   '/app/admin/offers': typeof AppAdminOffersRoute
@@ -1193,6 +1202,7 @@ export interface FileRouteTypes {
     | '/app/admin/banking'
     | '/app/admin/codes'
     | '/app/admin/commission'
+    | '/app/admin/dealer-approvals'
     | '/app/admin/followups'
     | '/app/admin/licenses'
     | '/app/admin/offers'
@@ -1311,6 +1321,7 @@ export interface FileRouteTypes {
     | '/app/admin/banking'
     | '/app/admin/codes'
     | '/app/admin/commission'
+    | '/app/admin/dealer-approvals'
     | '/app/admin/followups'
     | '/app/admin/licenses'
     | '/app/admin/offers'
@@ -1434,6 +1445,7 @@ export interface FileRouteTypes {
     | '/app/admin/banking'
     | '/app/admin/codes'
     | '/app/admin/commission'
+    | '/app/admin/dealer-approvals'
     | '/app/admin/followups'
     | '/app/admin/licenses'
     | '/app/admin/offers'
@@ -1986,6 +1998,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminCommissionRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/admin/dealer-approvals': {
+      id: '/app/admin/dealer-approvals'
+      path: '/admin/dealer-approvals'
+      fullPath: '/app/admin/dealer-approvals'
+      preLoaderRoute: typeof AppAdminDealerApprovalsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/admin/followups': {
       id: '/app/admin/followups'
       path: '/admin/followups'
@@ -2413,6 +2432,7 @@ interface AppRouteChildren {
   AppAdminBankingRoute: typeof AppAdminBankingRoute
   AppAdminCodesRoute: typeof AppAdminCodesRoute
   AppAdminCommissionRoute: typeof AppAdminCommissionRoute
+  AppAdminDealerApprovalsRoute: typeof AppAdminDealerApprovalsRoute
   AppAdminFollowupsRoute: typeof AppAdminFollowupsRoute
   AppAdminLicensesRoute: typeof AppAdminLicensesRoute
   AppAdminOffersRoute: typeof AppAdminOffersRoute
@@ -2471,6 +2491,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppAdminBankingRoute: AppAdminBankingRoute,
   AppAdminCodesRoute: AppAdminCodesRoute,
   AppAdminCommissionRoute: AppAdminCommissionRoute,
+  AppAdminDealerApprovalsRoute: AppAdminDealerApprovalsRoute,
   AppAdminFollowupsRoute: AppAdminFollowupsRoute,
   AppAdminLicensesRoute: AppAdminLicensesRoute,
   AppAdminOffersRoute: AppAdminOffersRoute,

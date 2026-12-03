@@ -5,6 +5,9 @@ const router = express.Router();
 const dealerCommissionController =
     require('../controllers/dealerCommissionController');
 
+// Approve / reject steps and locks.
+const approvals = require('../controllers/dealerApprovalsController');
+
 
 // =====================================================
 // COMMISSION SUMMARY
@@ -32,6 +35,7 @@ router.get(
 
 router.post(
     '/',
+    approvals.startPending,
     dealerCommissionController.createCommission
 );
 
@@ -52,6 +56,8 @@ router.get(
 
 router.put(
     '/:id',
+    approvals.noStatusChange,
+    approvals.pendingCommissionOnly,
     dealerCommissionController.updateCommission
 );
 
@@ -62,7 +68,7 @@ router.put(
 
 router.patch(
     '/:id/status',
-    dealerCommissionController.updateCommissionStatus
+    approvals.setCommissionStatus
 );
 
 
@@ -72,6 +78,7 @@ router.patch(
 
 router.delete(
     '/:id',
+    approvals.pendingCommissionOnly,
     dealerCommissionController.deleteCommission
 );
 
