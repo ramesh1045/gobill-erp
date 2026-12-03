@@ -15,6 +15,23 @@ import { AuthShell } from "@/components/auth/AuthShell";
 import { useAuth } from "@/hooks/use-auth";
 import { ROLE_HOME, ROLE_LABEL, ROLE_PORTAL, type Role } from "@/lib/auth/roles";
 
+/**
+ * Local demo sign-in hint. Shown only in `vite dev` and only when
+ * VITE_DEMO_PASSWORD is set in frontend/.env.local (never committed), so no
+ * password lives in the source and production builds never show it.
+ * The accounts come from `npm run seed-dev-users` in ../backend.
+ */
+const DEMO_PASSWORD: string | undefined = import.meta.env.DEV
+  ? import.meta.env.VITE_DEMO_PASSWORD
+  : undefined;
+const DEMO_LOGIN: Record<Role, string> = {
+  ADMIN: "admin",
+  DEALER: "dealer",
+  REFERRAL: "referral",
+  STAFF: "staff",
+  USER: "user",
+};
+
 export function RoleLoginPage({ role }: { role: Role }) {
   const navigate = useNavigate();
   const { user, role: current, loading, signIn, signOut } = useAuth();
@@ -57,6 +74,30 @@ export function RoleLoginPage({ role }: { role: Role }) {
       title={ROLE_PORTAL[role]}
       subtitle={`Sign in with your ${ROLE_LABEL[role]} account.`}
     >
+      {DEMO_PASSWORD && (
+        <div className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-dashed bg-muted/40 px-3 py-2.5 text-sm">
+          <div>
+            <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
+              Local demo login
+            </div>
+            <div className="font-mono">
+              {DEMO_LOGIN[role]} / {DEMO_PASSWORD}
+            </div>
+          </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="rounded-full"
+            onClick={() => {
+              setIdentifier(DEMO_LOGIN[role]);
+              setPassword(DEMO_PASSWORD);
+            }}
+          >
+            Fill
+          </Button>
+        </div>
+      )}
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="space-y-2">
           <Label htmlFor="identifier">Email or username</Label>
