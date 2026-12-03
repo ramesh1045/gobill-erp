@@ -49,7 +49,22 @@ const passwordChangeLimiter =
     });
 
 
+// Public sign-up: 10 per IP per hour.
+const registerLimiter =
+    rateLimit({
+        windowMs: 60 * 60 * 1000,
+        max: 10,
+        standardHeaders: true,
+        legacyHeaders: false,
+        message: {
+            success: false,
+            message: 'Too many registrations. Please try again later.'
+        }
+    });
+
+
 module.exports = {
+    registerLimiter,
     loginLimiter,
     passwordChangeLimiter
 };

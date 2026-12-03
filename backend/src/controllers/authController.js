@@ -166,7 +166,7 @@ const register = async (req, res) => {
       success: true,
 
       message:
-        'User registered successfully',
+        'Registered. You can sign in after an administrator approves your account.',
 
       user: {
 

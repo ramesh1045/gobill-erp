@@ -80,6 +80,7 @@ import { Route as AppAdminDealerApprovalsRouteImport } from './routes/app.admin.
 import { Route as AppAdminFollowupsRouteImport } from './routes/app.admin.followups'
 import { Route as AppAdminLicensesRouteImport } from './routes/app.admin.licenses'
 import { Route as AppAdminOffersRouteImport } from './routes/app.admin.offers'
+import { Route as AppAdminSignupsRouteImport } from './routes/app.admin.signups'
 import { Route as AppAdminTariffDunningRouteImport } from './routes/app.admin.tariff-dunning'
 import { Route as AppAdminTariffsRouteImport } from './routes/app.admin.tariffs'
 import { Route as AppAdminUserApprovalsRouteImport } from './routes/app.admin.user-approvals'
@@ -489,6 +490,11 @@ const AppAdminOffersRoute = AppAdminOffersRouteImport.update({
   path: '/admin/offers',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAdminSignupsRoute = AppAdminSignupsRouteImport.update({
+  id: '/admin/signups',
+  path: '/admin/signups',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppAdminTariffDunningRoute = AppAdminTariffDunningRouteImport.update({
   id: '/admin/tariff-dunning',
   path: '/admin/tariff-dunning',
@@ -836,6 +842,7 @@ export interface FileRoutesByFullPath {
   '/app/admin/followups': typeof AppAdminFollowupsRoute
   '/app/admin/licenses': typeof AppAdminLicensesRoute
   '/app/admin/offers': typeof AppAdminOffersRoute
+  '/app/admin/signups': typeof AppAdminSignupsRoute
   '/app/admin/tariff-dunning': typeof AppAdminTariffDunningRoute
   '/app/admin/tariffs': typeof AppAdminTariffsRoute
   '/app/admin/user-approvals': typeof AppAdminUserApprovalsRoute
@@ -955,6 +962,7 @@ export interface FileRoutesByTo {
   '/app/admin/followups': typeof AppAdminFollowupsRoute
   '/app/admin/licenses': typeof AppAdminLicensesRoute
   '/app/admin/offers': typeof AppAdminOffersRoute
+  '/app/admin/signups': typeof AppAdminSignupsRoute
   '/app/admin/tariff-dunning': typeof AppAdminTariffDunningRoute
   '/app/admin/tariffs': typeof AppAdminTariffsRoute
   '/app/admin/user-approvals': typeof AppAdminUserApprovalsRoute
@@ -1080,6 +1088,7 @@ export interface FileRoutesById {
   '/app/admin/followups': typeof AppAdminFollowupsRoute
   '/app/admin/licenses': typeof AppAdminLicensesRoute
   '/app/admin/offers': typeof AppAdminOffersRoute
+  '/app/admin/signups': typeof AppAdminSignupsRoute
   '/app/admin/tariff-dunning': typeof AppAdminTariffDunningRoute
   '/app/admin/tariffs': typeof AppAdminTariffsRoute
   '/app/admin/user-approvals': typeof AppAdminUserApprovalsRoute
@@ -1206,6 +1215,7 @@ export interface FileRouteTypes {
     | '/app/admin/followups'
     | '/app/admin/licenses'
     | '/app/admin/offers'
+    | '/app/admin/signups'
     | '/app/admin/tariff-dunning'
     | '/app/admin/tariffs'
     | '/app/admin/user-approvals'
@@ -1325,6 +1335,7 @@ export interface FileRouteTypes {
     | '/app/admin/followups'
     | '/app/admin/licenses'
     | '/app/admin/offers'
+    | '/app/admin/signups'
     | '/app/admin/tariff-dunning'
     | '/app/admin/tariffs'
     | '/app/admin/user-approvals'
@@ -1449,6 +1460,7 @@ export interface FileRouteTypes {
     | '/app/admin/followups'
     | '/app/admin/licenses'
     | '/app/admin/offers'
+    | '/app/admin/signups'
     | '/app/admin/tariff-dunning'
     | '/app/admin/tariffs'
     | '/app/admin/user-approvals'
@@ -2026,6 +2038,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminOffersRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/admin/signups': {
+      id: '/app/admin/signups'
+      path: '/admin/signups'
+      fullPath: '/app/admin/signups'
+      preLoaderRoute: typeof AppAdminSignupsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/admin/tariff-dunning': {
       id: '/app/admin/tariff-dunning'
       path: '/admin/tariff-dunning'
@@ -2436,6 +2455,7 @@ interface AppRouteChildren {
   AppAdminFollowupsRoute: typeof AppAdminFollowupsRoute
   AppAdminLicensesRoute: typeof AppAdminLicensesRoute
   AppAdminOffersRoute: typeof AppAdminOffersRoute
+  AppAdminSignupsRoute: typeof AppAdminSignupsRoute
   AppAdminTariffDunningRoute: typeof AppAdminTariffDunningRoute
   AppAdminTariffsRoute: typeof AppAdminTariffsRoute
   AppAdminUserApprovalsRoute: typeof AppAdminUserApprovalsRoute
@@ -2495,6 +2515,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppAdminFollowupsRoute: AppAdminFollowupsRoute,
   AppAdminLicensesRoute: AppAdminLicensesRoute,
   AppAdminOffersRoute: AppAdminOffersRoute,
+  AppAdminSignupsRoute: AppAdminSignupsRoute,
   AppAdminTariffDunningRoute: AppAdminTariffDunningRoute,
   AppAdminTariffsRoute: AppAdminTariffsRoute,
   AppAdminUserApprovalsRoute: AppAdminUserApprovalsRoute,

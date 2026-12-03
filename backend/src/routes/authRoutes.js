@@ -25,7 +25,8 @@ const validateRequest =
 
 const {
     loginLimiter,
-    passwordChangeLimiter
+    passwordChangeLimiter,
+    registerLimiter
 } = require('../middlewares/rateLimiter');
 
 
@@ -35,6 +36,8 @@ const {
 
 router.post(
     '/register',
+
+    registerLimiter,
 
     body('full_name')
         .trim()

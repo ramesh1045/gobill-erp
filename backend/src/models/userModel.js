@@ -4,10 +4,11 @@ const pool = require('../config/db');
 const PUBLIC_COLUMNS = `id, full_name, email, role, is_active, status,
   user_name, login_id, mobile, profile_photo_url, created_at`;
 
+/** Public sign-up: stays Pending until an Admin approves it (signupController). */
 const createUser = async (full_name, email, password, role) => {
   const query = `
-    INSERT INTO users (full_name, email, password, role)
-    VALUES ($1, $2, $3, $4)
+    INSERT INTO users (full_name, email, password, role, is_active, status)
+    VALUES ($1, $2, $3, $4, false, 'Pending')
     RETURNING id, full_name, email, role, created_at
   `;
 
@@ -17,7 +18,7 @@ const createUser = async (full_name, email, password, role) => {
 };
 
 const findUserByEmail = async (email) => {
-  const result = await pool.query('SELECT * FROM users WHERE email = $1', [email]);
+  const result = await pool.query('SELECT * FROM users WHERE lower(email) = lower($1)', [email]);
   return result.rows[0];
 };
 

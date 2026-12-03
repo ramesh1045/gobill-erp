@@ -97,6 +97,7 @@ const protectedRoutes = [
   { path: '/api/dealer-commissions', router: r('dealerCommissionRoutes'), roles: ADMIN_ONLY },
   { path: '/api/referral-commissions', router: r('referralCommissionRoutes'), roles: ADMIN_ONLY },
   { path: '/api/referral-bank', router: r('referralBankRoutes'), roles: ADMIN_ONLY },
+  { path: '/api/signups', router: r('signupRoutes'), roles: ADMIN_ONLY },
   { path: '/api/dealer-approvals', router: r('dealerApprovalsRoutes'), roles: ADMIN_ONLY },
   { path: '/api/payouts', router: r('payoutRoutes'), roles: ADMIN_ONLY },
   { path: '/api/bank-account-transfer', router: r('bankAccountTransferRoutes'), roles: ADMIN_ONLY },

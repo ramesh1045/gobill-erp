@@ -33,7 +33,7 @@ scripts/                 # migrate.js, create-admin.js
 
 ## Authentication and roles
 
-- `POST /api/auth/register` creates a **User**. Admins are created with `npm run create-admin`, and other roles via `POST /api/users` (Admin only).
+- `POST /api/auth/register` creates a **User** with status `Pending`, who cannot sign in until an Admin approves it (`/api/signups`). Admins are created with `npm run create-admin`, and other roles via `POST /api/users` (Admin only).
 - `POST /api/auth/login` takes `{ identifier, password }` (email or login ID) and returns a JWT. Accounts whose `status` is not `Active` (or `is_active = false`) get 403. Send it as `Authorization: Bearer <token>`. `GET`/`PUT /api/auth/me` reads and updates your own profile, `POST /api/auth/change-password` changes your password.
 - Everything under `/api` except `/api/auth/*` and the Razorpay webhook requires a token.
 - Role rules for each module are in `src/config/routes.js`. To change who can reach a module, edit that file and nothing else.
