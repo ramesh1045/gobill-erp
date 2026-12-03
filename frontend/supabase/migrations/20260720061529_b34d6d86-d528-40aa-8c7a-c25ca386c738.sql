@@ -1,0 +1,1 @@
+ALTER TABLE public.branches DROP CONSTRAINT IF EXISTS branches_company_id_fkey;

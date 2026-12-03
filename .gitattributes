@@ -1,0 +1,8 @@
+# Store and check out text files with LF on every OS, so Prettier/ESLint
+# (endOfLine: lf) pass on Windows machines too.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.pdf binary

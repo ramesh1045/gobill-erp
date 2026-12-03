@@ -1,0 +1,2303 @@
+### Get Customers
+
+
+
+### Create Customer
+POST http://localhost:5000/api/customers
+Content-Type: application/json
+
+{
+  "customer_name": "Arun Kumar",
+  "company_name": "Arun Traders",
+  "customer_type": "Retail",
+  "account_status": "Active",
+  "gstin": "33ABCDE1234F1Z5",
+  "pan_number": "ABCDE1234F",
+  "contact_number": "9876543210",
+  "email": "arun@example.com",
+  "city": "Chennai",
+  "state": "Tamil Nadu",
+  "country": "IN",
+  "pin_code": "600001",
+  "opening_balance": 0,
+  "credit_limit": 10000,
+  "billing_address": "Chennai",
+  "shipping_address": "Chennai",
+  "notes": ""
+}
+
+
+
+### 1. Retailer List
+GET http://localhost:5000/api/retailers
+
+### 2. Search Retailers
+GET http://localhost:5000/api/retailers?search=Sunrise
+
+### 3. Active Retailers
+GET http://localhost:5000/api/retailers?status=Active
+
+### 4. Inactive Retailers
+GET http://localhost:5000/api/retailers?status=Inactive
+
+### 5. Add Retailer
+POST http://localhost:5000/api/retailers
+Content-Type: application/json
+
+{
+  "retailer_name": "Sunrise Traders",
+  "mobile_number": "9876543210",
+  "email": "sunrise@example.com",
+  "city": "Bengaluru",
+  "state": "Karnataka",
+  "gst_number": "29ABCDE1234F1Z5",
+  "pan_number": "ABCDE1234F",
+  "branch": "Bengaluru HQ",
+  "status": "Active",
+  "address": ""
+}
+
+### 6. View Retailer
+GET http://localhost:5000/api/retailers/1
+
+### 7. Edit Retailer
+PUT http://localhost:5000/api/retailers/1
+Content-Type: application/json
+
+{
+  "retailer_name": "Sunrise Traders",
+  "mobile_number": "9876543210",
+  "email": "sunrise@example.com",
+  "city": "Bengaluru",
+  "state": "Karnataka",
+  "gst_number": "29ABCDE1234F1Z5",
+  "pan_number": "ABCDE1234F",
+  "branch": "Bengaluru HQ",
+  "status": "Inactive",
+  "address": ""
+}
+
+### 8. Delete Retailer
+DELETE http://localhost:5000/api/retailers/1
+
+### 9. Referral Page
+GET http://localhost:5000/api/retailers/referrals
+
+### 10. Add Referral
+POST http://localhost:5000/api/retailers/1/referrals
+Content-Type: application/json
+
+{
+  "referred_name": "Kavya Stores",
+  "reward": 500,
+  "referral_date": "2026-07-10"
+}
+
+### 11. Wallet Page
+GET http://localhost:5000/api/retailers/wallet
+
+### 12. Wallet Credit
+POST http://localhost:5000/api/retailers/1/wallet
+Content-Type: application/json
+
+{
+  "type": "Credit",
+  "amount": 5000,
+  "note": "Commission Jun"
+}
+
+### 13. Wallet Debit
+POST http://localhost:5000/api/retailers/1/wallet
+Content-Type: application/json
+
+{
+  "type": "Debit",
+  "amount": 1500,
+  "note": "Payout"
+}
+
+### 14. Commission Page
+GET http://localhost:5000/api/retailers/commission
+
+### 15. Add Commission Rule
+POST http://localhost:5000/api/retailers/commission/rules
+Content-Type: application/json
+
+{
+  "rule_name": "Standard 5%",
+  "rate": 5,
+  "min_sale": 10000
+}
+
+### 16. Target Page
+GET http://localhost:5000/api/retailers/targets
+
+### 17. Add Target
+POST http://localhost:5000/api/retailers/targets
+Content-Type: application/json
+
+{
+  "retailer_code": "RT-1001",
+  "period": "Monthly",
+  "target_amount": 100000
+}
+
+### 18. Incentive Page
+GET http://localhost:5000/api/retailers/incentives
+
+### 19. Add Incentive Rule
+POST http://localhost:5000/api/retailers/incentives/rules
+Content-Type: application/json
+
+{
+  "rule_name": "Bronze",
+  "threshold": 50000,
+  "reward": 1000
+}
+
+
+
+
+
+### Add Executive
+POST http://localhost:5000/api/sales-team/executives
+Content-Type: application/json
+
+{
+  "executive_name": "Rahul Sharma",
+  "phone": "9876543210",
+  "email": "rahul@example.com",
+  "status": "Active"
+}
+
+### Get Executives
+GET http://localhost:5000/api/sales-team/executives
+
+### Update Executive
+PUT http://localhost:5000/api/sales-team/executives/1
+Content-Type: application/json
+
+{
+  "executive_name": "Rahul Sharma",
+  "phone": "9876543210",
+  "email": "rahul@example.com",
+  "status": "Active"
+}
+
+
+### Add Territory
+POST http://localhost:5000/api/sales-team/territories
+Content-Type: application/json
+
+{
+  "territory_name": "Chennai North",
+  "city": "Chennai",
+  "state": "Tamil Nadu",
+  "executive_name": "Rahul Sharma",
+  "notes": "North Chennai region"
+}
+
+### Get Territories
+GET http://localhost:5000/api/sales-team/territories
+
+
+
+
+### Add Daily Plan
+POST http://localhost:5000/api/sales-team/plans
+Content-Type: application/json
+
+{
+  "executive_name": "Rahul Sharma",
+  "plan_date": "2026-10-23",
+  "objective": "Visit customers and collect orders",
+  "planned_visits": 8,
+  "planned_sales": 50000,
+  "notes": "Visit assigned territory",
+  "status": "Pending"
+}
+
+### Get Daily Plans
+GET http://localhost:5000/api/sales-team/plans
+
+### Filter by Date
+GET http://localhost:5000/api/sales-team/plans?plan_date=2026-10-23
+
+
+### GPS Check In
+POST http://localhost:5000/api/sales-team/attendance/check-in
+Content-Type: application/json
+
+{
+  "executive_name": "Rahul Sharma",
+  "latitude": 13.0827,
+  "longitude": 80.2707,
+  "notes": "Office check-in"
+}
+
+### Get Attendance
+GET http://localhost:5000/api/sales-team/attendance
+
+### Check Out - replace 1 with the returned attendance ID
+POST http://localhost:5000/api/sales-team/attendance/1/check-out
+Content-Type: application/json
+
+{
+  "latitude": 13.0827,
+  "longitude": 80.2707
+}
+
+
+
+### Create Monthly Target
+POST http://localhost:5000/api/sales-team/targets
+Content-Type: application/json
+
+{
+  "executive": "Rahul Sharma",
+  "period": "Monthly",
+  "target_amount": 500000,
+  "achieved_amount": 385000
+}
+
+### Create Quarterly Target
+POST http://localhost:5000/api/sales-team/targets
+Content-Type: application/json
+
+{
+  "executive": "Rahul Sharma",
+  "period": "Quarterly",
+  "target_amount": 1500000,
+  "achieved_amount": 900000
+}
+
+### Create Annual Target
+POST http://localhost:5000/api/sales-team/targets
+Content-Type: application/json
+
+{
+  "executive": "Rahul Sharma",
+  "period": "Annual",
+  "target_amount": 9000000,
+  "achieved_amount": 0
+}
+
+### Get All Targets
+GET http://localhost:5000/api/sales-team/targets
+
+### Get Monthly Targets
+GET http://localhost:5000/api/sales-team/targets?period=Monthly
+
+### Get Quarterly Targets
+GET http://localhost:5000/api/sales-team/targets?period=Quarterly
+
+### Get Annual Targets
+GET http://localhost:5000/api/sales-team/targets?period=Annual
+
+### Target Summary
+GET http://localhost:5000/api/sales-team/targets/summary
+
+
+### Calculate Incentive
+POST http://localhost:5000/api/sales-team/incentives
+Content-Type: application/json
+
+{
+  "executive": "Rahul Sharma",
+  "period": "Nov 2026",
+  "sales_amount": 385000,
+  "incentive_percent": 2,
+  "rule_note": "2% on sales above 3L",
+  "status": "Pending"
+}
+
+### Get Incentive History
+GET http://localhost:5000/api/sales-team/incentives
+
+### Incentive Summary
+GET http://localhost:5000/api/sales-team/incentives/summary
+
+### Mark Paid - replace 1 with the returned incentive ID
+PATCH http://localhost:5000/api/sales-team/incentives/1/mark-paid
+
+### Get Suppliers
+GET http://localhost:5000/api/suppliers
+
+
+### Create Supplier
+POST http://localhost:5000/api/suppliers
+Content-Type: application/json
+
+{
+  "name": "ABC Traders",
+  "email": "abc@example.com",
+  "phone": "9876543210",
+  "gstin": "33ABCDE1234F1Z5",
+  "city": "Chennai",
+  "state": "Tamil Nadu",
+  "pincode": "600001",
+  "opening_balance": 0,
+  "address": "Chennai"
+}
+
+### Get Warehouses
+GET http://localhost:5000/api/warehouses
+
+
+### Create Warehouse
+POST http://localhost:5000/api/warehouses
+Content-Type: application/json
+
+{
+  "name": "Main Warehouse",
+  "code": "WH001",
+  "address": "Chennai"
+}
+
+
+### Get Inventory Dashboard and Stock Ledger
+GET http://localhost:5000/api/warehouses/inventory
+
+
+### Get Products
+GET http://localhost:5000/api/products
+
+
+### Create Product
+POST http://localhost:5000/api/products
+Content-Type: application/json
+
+{
+  "name": "Samsung Galaxy A56 5G",
+  "sku": "SAM-A56-002",
+  "hsn_code": "851713",
+  "barcode": "8901234567892",
+  "gst_percent": 18,
+  "cost_price": 25000,
+  "selling_price": 28000,
+  "mrp": 30000,
+  "reorder_level": 5,
+  "category": "Mobiles",
+  "brand": "Samsung",
+  "unit": "Piece",
+  "description": "Samsung Galaxy A56 5G"
+}
+
+
+
+### Purchase dropdowns
+GET http://localhost:5000/api/purchases/dropdowns
+
+
+### Purchase list
+GET http://localhost:5000/api/purchases
+
+### Search purchase
+GET http://localhost:5000/api/purchases?search=PUR-001
+
+### Filter by status
+GET http://localhost:5000/api/purchases?status=Posted
+
+### Filter by supplier
+GET http://localhost:5000/api/purchases?supplierId=1
+
+
+
+### Create Purchase
+POST http://localhost:5000/api/purchases
+Content-Type: application/json
+
+{
+  "purchase_number": "PUR-002",
+  "purchase_date": "2026-10-24",
+  "due_date": "2026-11-23",
+  "status": "Posted",
+  "supplier_name": "ABC Traders",
+  "warehouse_name": "Main Warehouse",
+  "payment_method": "UPI",
+  "items": [
+    {
+      "product_id": 1,
+      "description": "Sample Product",
+      "qty": 10,
+      "purchase_price": 100,
+      "gst_percent": 18,
+      "discount": 0,
+      "total": 1180
+    }
+  ],
+  "subtotal": 1000,
+  "gst_amount": 180,
+  "bill_discount": 0,
+  "transport_charges": 0,
+  "other_charges": 0,
+  "grand_total": 1180,
+  "paid_amount": 500,
+  "balance": 680,
+  "notes": "Purchase test"
+}
+
+
+### Export purchases to Excel
+GET http://localhost:5000/api/purchases/export
+
+
+@baseUrl = http://localhost:5000/api/production
+
+### Dashboard summary
+GET {{baseUrl}}/dashboard
+
+### Production Orders - list
+GET {{baseUrl}}/orders
+
+### Create Production Order
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "order_number": "PO-1001",
+  "product_name": "Bearing Assembly A",
+  "quantity": 200,
+  "order_date": "2026-10-26",
+  "due_date": "2026-11-10",
+  "status": "Planned",
+  "notes": ""
+}
+
+### BOM - list
+GET {{baseUrl}}/bom
+
+### Create BOM
+POST {{baseUrl}}/bom
+Content-Type: application/json
+
+{
+  "bom_number": "BOM-1001",
+  "product_name": "Bearing Assembly A",
+  "material_name": "Steel",
+  "quantity": 2,
+  "unit": "kg",
+  "notes": ""
+}
+
+### Raw Materials - list
+GET {{baseUrl}}/raw-materials
+
+### Create Raw Material
+POST {{baseUrl}}/raw-materials
+Content-Type: application/json
+
+{
+  "material_name": "Steel",
+  "material_code": "RM-1001",
+  "quantity": 500,
+  "unit": "kg",
+  "reorder_level": 50,
+  "warehouse_name": "Main Warehouse",
+  "status": "Available"
+}
+
+### Work Orders - list
+GET {{baseUrl}}/work-orders
+
+### Create Work Order
+POST {{baseUrl}}/work-orders
+Content-Type: application/json
+
+{
+  "work_order_number": "WO-1001",
+  "product_name": "Bearing Assembly A",
+  "quantity": 200,
+  "assigned_team": "Line 1",
+  "start_date": "2026-10-26",
+  "end_date": "2026-11-02",
+  "status": "Planned",
+  "notes": ""
+}
+
+### Planning - list
+GET {{baseUrl}}/planning
+
+### Create Plan
+POST {{baseUrl}}/planning
+Content-Type: application/json
+
+{
+  "product_name": "Bearing Assembly A",
+  "target_quantity": 200,
+  "start_date": "2026-10-26",
+  "end_date": "2026-11-02",
+  "assigned_team": "Line 1",
+  "status": "Planned"
+}
+
+### Finished Goods - list
+GET {{baseUrl}}/finished-goods
+
+### Create Finished Goods Entry
+POST {{baseUrl}}/finished-goods
+Content-Type: application/json
+
+{
+  "product_name": "Motor Coil MC-9",
+  "quantity": 80,
+  "batch_no": "B-0719-A",
+  "production_date": "2026-10-26",
+  "quality_status": "Passed"
+}
+
+### Export Planning CSV
+GET {{baseUrl}}/export?section=planning
+
+### Export Finished Goods CSV
+GET {{baseUrl}}/export?section=finishedGoods
+
+### Dropdowns
+GET http://localhost:5000/api/vendor-purchase-orders/dropdowns
+
+### Create Purchase Order
+POST http://localhost:5000/api/vendor-purchase-orders
+Content-Type: application/json
+
+{
+  "reference": "PO-2026-007",
+  "vendor": "Acme Traders",
+  "branch": "HQ Warehouse",
+  "items": 8,
+  "order_date": "2026-10-26",
+  "expected_date": "2026-11-10",
+  "amount": 128500,
+  "notes": "Urgent order"
+}
+
+### List Purchase Orders
+GET http://localhost:5000/api/vendor-purchase-orders
+
+### Search and filter
+GET http://localhost:5000/api/vendor-purchase-orders?search=Acme&status=Pending&fromDate=2026-10-01&toDate=2026-10-31
+
+### View Purchase Order (replace 1 with the returned ID)
+GET http://localhost:5000/api/vendor-purchase-orders/1
+
+### Accept
+PATCH http://localhost:5000/api/vendor-purchase-orders/1/status
+Content-Type: application/json
+
+{
+  "status": "Accepted"
+}
+
+### Reject
+PATCH http://localhost:5000/api/vendor-purchase-orders/1/status
+Content-Type: application/json
+
+{
+  "status": "Rejected"
+}
+
+
+
+@baseUrl = http://localhost:5000/api/accounts
+
+### 1. Dashboard summary
+GET {{baseUrl}}/summary
+
+### 2. Cash Book
+GET {{baseUrl}}/transactions?book=Cash
+
+### 3. Bank Book
+GET {{baseUrl}}/transactions?book=Bank
+
+### 4. Income list
+GET {{baseUrl}}/transactions?book=Income
+
+### 5. Expense list
+GET {{baseUrl}}/transactions?book=Expense
+
+### 6. Search transactions
+GET {{baseUrl}}/transactions?search=rent
+
+### 7. Filter by date
+GET {{baseUrl}}/transactions?fromDate=2026-10-01&toDate=2026-10-31
+
+### 8. Create expense - Rent
+POST {{baseUrl}}/transactions
+Content-Type: application/json
+
+{
+  "transaction_date": "2026-10-27",
+  "transaction_type": "Expense",
+  "account_type": "Cash",
+  "category": "Rent",
+  "description": "Office rent - July",
+  "amount": 25000,
+  "payment_method": "Cash",
+  "reference_number": "EXP-001",
+  "notes": "Office rent payment",
+  "status": "Posted"
+}
+
+### 9. Create expense - Electricity
+POST {{baseUrl}}/transactions
+Content-Type: application/json
+
+{
+  "transaction_date": "2026-10-27",
+  "transaction_type": "Expense",
+  "account_type": "Bank",
+  "category": "Utilities",
+  "description": "Electricity bill",
+  "amount": 4200,
+  "payment_method": "UPI",
+  "reference_number": "EXP-002",
+  "notes": "Monthly electricity bill",
+  "status": "Posted"
+}
+
+### 10. Create income
+POST {{baseUrl}}/transactions
+Content-Type: application/json
+
+{
+  "transaction_date": "2026-10-27",
+  "transaction_type": "Income",
+  "account_type": "Bank",
+  "category": "Service Income",
+  "description": "Service payment received",
+  "amount": 10000,
+  "payment_method": "UPI",
+  "reference_number": "INC-001",
+  "notes": "Service income",
+  "status": "Posted"
+}
+
+### 11. Get transaction by ID
+### Replace 1 with an actual transaction ID
+GET {{baseUrl}}/transactions/1
+
+### 12. Update transaction
+### Replace 1 with an actual transaction ID
+PUT {{baseUrl}}/transactions/1
+Content-Type: application/json
+
+{
+  "transaction_date": "2026-10-27",
+  "transaction_type": "Expense",
+  "account_type": "Cash",
+  "category": "Rent",
+  "description": "Office rent - Updated",
+  "amount": 25000,
+  "payment_method": "Cash",
+  "reference_number": "EXP-001",
+  "notes": "Updated expense",
+  "status": "Posted"
+}
+
+### 13. Delete transaction
+### Replace 1 with an actual transaction ID
+DELETE {{baseUrl}}/transactions/1
+
+### 14. Get ledger accounts
+GET {{baseUrl}}/ledger-accounts
+
+### 15. Get ledger entries
+### Replace 1 with the actual Cash/Bank ledger account ID
+GET {{baseUrl}}/ledger/1
+
+### 16. Create journal entry
+### Confirm Cash and Bank account IDs using request 14 first
+POST {{baseUrl}}/journals
+Content-Type: application/json
+
+{
+  "journal_number": "JV-2026-001",
+  "journal_date": "2026-10-27",
+  "description": "Cash deposited into bank",
+  "notes": "Journal test",
+  "lines": [
+    {
+      "account_id": 2,
+      "debit": 5000,
+      "credit": 0,
+      "description": "Bank debit"
+    },
+    {
+      "account_id": 1,
+      "debit": 0,
+      "credit": 5000,
+      "description": "Cash credit"
+    }
+  ]
+}
+
+### 17. Get journal list
+GET {{baseUrl}}/journals
+
+### 18. Profit and Loss
+GET {{baseUrl}}/profit-loss
+
+### 19. Profit and Loss - date filter
+GET {{baseUrl}}/profit-loss?fromDate=2026-10-01&toDate=2026-10-31
+
+### 20. Balance Sheet
+GET {{baseUrl}}/balance-sheet
+
+### Create Expense - Rent
+POST http://localhost:5000/api/accounts/expenses
+Content-Type: application/json
+
+{
+  "date": "2026-10-27",
+  "transaction_type": "Expense",
+  "entry_type": "Cash",
+  "category": "Rent",
+  "amount": 25000,
+  "description": "Office rent - July",
+  "notes": "October rent bill"
+}
+
+
+@baseUrl = http://localhost:5000/api/vendor-deliveries
+
+### 1. Delivery dashboard cards
+GET {{baseUrl}}/summary
+
+### 2. All deliveries
+GET {{baseUrl}}
+
+### 3. Status filter
+GET {{baseUrl}}?status=Scheduled
+
+### 4. Search vendor / PO / vehicle / tracking
+GET {{baseUrl}}?search=Acme
+
+### 5. Schedule delivery
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "po_reference": "PO-2026-007",
+  "vendor": "Acme Traders",
+  "scheduled_date": "2026-10-30",
+  "driver": "R. Kumar",
+  "vehicle": "TN-01-AB-1234"
+}
+
+### 6. Change status to In transit
+PATCH {{baseUrl}}/1/status
+Content-Type: application/json
+
+{
+  "status": "In transit"
+}
+
+### 7. Change status to Delayed
+PATCH {{baseUrl}}/1/status
+Content-Type: application/json
+
+{
+  "status": "Delayed"
+}
+
+### 8. Confirm delivery
+POST {{baseUrl}}/1/confirm
+
+### 9. Change status to Cancelled
+PATCH {{baseUrl}}/1/status
+Content-Type: application/json
+
+{
+  "status": "Cancelled"
+}
+
+### 10. Export CSV
+GET {{baseUrl}}/export
+
+### 11. Export filtered deliveries
+GET {{baseUrl}}/export?status=Delivered
+
+
+
+@baseUrl = http://localhost:5000/api/vendor-payments
+
+### 1. Summary cards
+GET {{baseUrl}}/summary
+
+### 2. All payments
+GET {{baseUrl}}
+
+### 3. Pending filter
+GET {{baseUrl}}?status=Pending
+
+### 4. Paid filter
+GET {{baseUrl}}?status=Paid
+
+### 5. Overdue filter
+GET {{baseUrl}}?status=Overdue
+
+### 6. Partial filter
+GET {{baseUrl}}?status=Partial
+
+### 7. Search vendor / reference / PO
+GET {{baseUrl}}?search=Nova
+
+### 8. Create invoice
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "vendor": "Acme Traders",
+  "po_reference": "PO-2026-007",
+  "invoice_date": "2026-10-28",
+  "due_date": "2026-11-03",
+  "amount": 76200
+}
+
+### 9. View invoice (replace 1 with returned ID)
+GET {{baseUrl}}/1
+
+### 10. Record partial payment (replace 1 with returned ID)
+POST {{baseUrl}}/1/pay
+Content-Type: application/json
+
+{
+  "amount": 1000
+}
+
+### 11. Record remaining payment
+POST {{baseUrl}}/1/pay
+Content-Type: application/json
+
+{
+  "amount": 75200
+}
+
+### 12. Export CSV
+GET {{baseUrl}}/export
+
+
+@baseUrl = http://localhost:5000/api/vendor-statements
+
+### 1. Vendor dropdown names
+GET {{baseUrl}}/vendors
+
+### 2. Statement for Acme Traders
+GET {{baseUrl}}?vendor=Acme%20Traders
+
+### 3. Filter by date range
+GET {{baseUrl}}?vendor=Acme%20Traders&fromDate=2026-10-01&toDate=2026-10-31
+
+### 4. Search reference or transaction type
+GET {{baseUrl}}?vendor=Acme%20Traders&search=PO
+
+### 5. Summary and overdue indicator
+GET {{baseUrl}}?vendor=Acme%20Traders
+
+### 6. Export Excel
+GET {{baseUrl}}/export/excel?vendor=Acme%20Traders
+
+### 7. Export PDF
+GET {{baseUrl}}/export/pdf?vendor=Acme%20Traders
+
+@baseUrl = http://localhost:5000/api/activation-center
+
+### Summary
+GET {{baseUrl}}/summary
+
+### Dropdowns
+GET {{baseUrl}}/dropdowns
+
+### User activation list
+GET {{baseUrl}}/user?status=Pending&branch=Mumbai%20HQ
+
+### Dealer activation list
+GET {{baseUrl}}/dealer?status=Pending
+
+### Referral activation list
+GET {{baseUrl}}/referral?status=Pending
+
+### Create user request
+POST {{baseUrl}}/user
+Content-Type: application/json
+
+{
+  "fullName": "Ritu Sharma",
+  "username": "ritusharma",
+  "email": "ritu@example.com",
+  "mobile": "9820012345",
+  "password": "Test@12345",
+  "confirmPassword": "Test@12345",
+  "role": "User",
+  "branch": "Mumbai HQ",
+  "status": "Pending",
+  "remarks": ""
+}
+
+### Create dealer request
+POST {{baseUrl}}/dealer
+Content-Type: application/json
+
+{
+  "dealerName": "Shree Balaji Distributors",
+  "dealerCode": "DLR-7RXB7",
+  "gstNumber": "27ABCDE1234F1Z5",
+  "panNumber": "ABCDE1234F",
+  "contactPerson": "Rakesh Gupta",
+  "mobile": "9820155432",
+  "email": "dealer@example.com",
+  "address": "Mumbai",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "pincode": "400001",
+  "branch": "Mumbai HQ",
+  "commissionPercent": 5,
+  "creditLimit": 50000,
+  "status": "Pending"
+}
+
+### Create referral request
+POST {{baseUrl}}/referral
+Content-Type: application/json
+
+{
+  "referralName": "Anup Desai",
+  "referralCode": "REF-APKQZ5",
+  "mobile": "9892344120",
+  "email": "anup@example.com",
+  "address": "",
+  "dealerMapping": "Shree Balaji Distributors",
+  "branch": "Mumbai HQ",
+  "commissionPercent": 5,
+  "status": "Pending"
+}
+
+### Approve request (replace 1 with returned ID)
+PATCH {{baseUrl}}/user/1/approve
+
+### Reject request
+PATCH {{baseUrl}}/user/1/reject
+
+### Bulk approve
+POST {{baseUrl}}/user/bulk-approve
+Content-Type: application/json
+
+{
+  "ids": [1, 2]
+}
+
+### Bulk reject
+POST {{baseUrl}}/user/bulk-reject
+Content-Type: application/json
+
+{
+  "ids": [3, 4]
+}
+
+### Export
+GET {{baseUrl}}/user/export
+
+
+@baseUrl = http://localhost:5000/api/followUps
+
+### 1. Get dropdowns
+GET {{baseUrl}}/dropdowns
+
+### 2. Dashboard counts
+GET {{baseUrl}}/dashboard
+
+### 3. All follow-ups
+GET {{baseUrl}}
+
+### 4. Today
+GET {{baseUrl}}?tab=today
+
+### 5. Upcoming
+GET {{baseUrl}}?tab=upcoming
+
+### 6. Overdue
+GET {{baseUrl}}?tab=overdue
+
+### 7. Completed
+GET {{baseUrl}}?tab=completed
+
+### 8. Reminders
+GET {{baseUrl}}/reminders
+
+### 9. Search
+GET {{baseUrl}}?search=Ravi
+
+### 10. Filter by status
+GET {{baseUrl}}?status=Pending
+
+### 11. Filter by type
+GET {{baseUrl}}?type=WhatsApp
+
+### 12. Filter by priority
+GET {{baseUrl}}?priority=High
+
+### 13. Filter by branch
+GET {{baseUrl}}?branch=Chennai%20HQ
+
+### 14. Filter by staff
+GET {{baseUrl}}?staff_id=1
+
+### 15. Filter by date
+GET {{baseUrl}}?date_from=2026-10-30&date_to=2026-11-30
+
+### 16. Create follow-up
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "customer_name": "Ravi Shankar",
+    "company": "Shankar Traders",
+    "contact_number": "9840021134",
+    "email": "name@company.in",
+    "city": "Chennai",
+    "branch": "Chennai HQ",
+    "assigned_staff_id": 1,
+    "followup_type": "Phone Call",
+    "last_contact_date": "2026-10-30",
+    "next_followup_date": "2026-10-31",
+    "next_followup_time": "10:00",
+    "status": "Scheduled",
+    "priority": "High",
+    "deal_value": 50000,
+    "remarks": "Wants GST billing demo"
+}
+
+### 17. View follow-up
+GET {{baseUrl}}/1
+
+### 18. Edit follow-up
+PUT {{baseUrl}}/1
+Content-Type: application/json
+
+{
+    "customer_name": "Ravi Shankar",
+    "company": "Shankar Traders",
+    "contact_number": "9840021134",
+    "email": "name@company.in",
+    "city": "Chennai",
+    "branch": "Chennai HQ",
+    "assigned_staff_id": 1,
+    "followup_type": "WhatsApp",
+    "last_contact_date": "2026-10-30",
+    "next_followup_date": "2026-11-01",
+    "next_followup_time": "11:00",
+    "status": "Scheduled",
+    "priority": "Medium",
+    "deal_value": 50000,
+    "remarks": "Shared pricing details"
+}
+
+### 19. Reschedule
+PATCH {{baseUrl}}/1/reschedule
+Content-Type: application/json
+
+{
+    "next_followup_date": "2026-11-02",
+    "next_followup_time": "12:30"
+}
+
+### 20. Assign staff
+PATCH {{baseUrl}}/1/assign
+Content-Type: application/json
+
+{
+    "assigned_staff_id": 1
+}
+
+### 21. Add note
+PATCH {{baseUrl}}/1/note
+Content-Type: application/json
+
+{
+    "note": "Customer requested another demo"
+}
+
+### 22. Complete
+PATCH {{baseUrl}}/1/complete
+
+### 23. Cancel
+PATCH {{baseUrl}}/1/cancel
+
+### 24. Export CSV
+GET {{baseUrl}}/export
+
+@baseUrl = http://localhost:5000
+@licenseId = 1
+
+### Dropdown options
+GET {{baseUrl}}/api/licenses/options
+
+### License list
+GET {{baseUrl}}/api/licenses
+
+### Search
+GET {{baseUrl}}/api/licenses?search=Aravind
+
+### Filter status
+GET {{baseUrl}}/api/licenses?status=Active
+
+### Filter type
+GET {{baseUrl}}/api/licenses?type=Subscription
+
+### Filter plan
+GET {{baseUrl}}/api/licenses?plan=Business
+
+### Filter product
+GET {{baseUrl}}/api/licenses?product=GoBill%20ERP%20Cloud
+
+### Filter dealer
+GET {{baseUrl}}/api/licenses?dealer_id=1
+
+### Expiry date filter
+GET {{baseUrl}}/api/licenses?from_date=2026-11-01&to_date=2027-12-31
+
+### Generate license
+POST {{baseUrl}}/api/licenses
+Content-Type: application/json
+
+{
+  "customer_id": 1,
+  "dealer_id": 1,
+  "product_name": "GoBill ERP Cloud",
+  "plan_name": "Business",
+  "license_type": "Subscription",
+  "branch_name": "Chennai HQ",
+  "expiry_date": "2027-11-02"
+}
+
+### View license
+GET {{baseUrl}}/api/licenses/{{licenseId}}
+
+### Edit license
+PUT {{baseUrl}}/api/licenses/{{licenseId}}
+Content-Type: application/json
+
+{
+  "customer_id": 1,
+  "dealer_id": 1,
+  "product_name": "GoBill ERP Cloud",
+  "plan_name": "Business",
+  "license_type": "Subscription",
+  "branch_name": "Chennai HQ",
+  "expiry_date": "2027-11-02"
+}
+
+### Assign license
+PUT {{baseUrl}}/api/licenses/{{licenseId}}/assign
+Content-Type: application/json
+
+{
+  "customer_id": 1,
+  "dealer_id": 1,
+  "product_name": "GoBill ERP Cloud",
+  "plan_name": "Business"
+}
+
+### Change plan
+PUT {{baseUrl}}/api/licenses/{{licenseId}}/change-plan
+Content-Type: application/json
+
+{
+  "plan_name": "Enterprise",
+  "extend_months": 12
+}
+
+### Renew license
+PUT {{baseUrl}}/api/licenses/{{licenseId}}/renew
+Content-Type: application/json
+
+{
+  "extend_months": 12
+}
+
+### Deactivate
+PUT {{baseUrl}}/api/licenses/{{licenseId}}/deactivate
+
+### Activate
+PUT {{baseUrl}}/api/licenses/{{licenseId}}/activate
+
+### Suspend
+PUT {{baseUrl}}/api/licenses/{{licenseId}}/suspend
+
+### Regenerate key
+PUT {{baseUrl}}/api/licenses/{{licenseId}}/regenerate-key
+
+### Revoke
+PUT {{baseUrl}}/api/licenses/{{licenseId}}/revoke
+
+### Assignments page
+GET {{baseUrl}}/api/licenses/assignments
+
+### Activations page
+GET {{baseUrl}}/api/licenses/activations
+
+### Renewals & Upgrades page
+GET {{baseUrl}}/api/licenses/renewals
+
+### History page
+GET {{baseUrl}}/api/licenses/history
+
+### Dropdown options
+GET http://localhost:5000/api/offer-management/dropdowns
+
+### Dashboard summary
+GET http://localhost:5000/api/offer-management/summary
+
+### All offers
+GET http://localhost:5000/api/offer-management
+
+### Search offers
+GET http://localhost:5000/api/offer-management?search=New Year
+
+### Filter by status
+GET http://localhost:5000/api/offer-management?status=Active
+
+### Filter by type
+GET http://localhost:5000/api/offer-management?type=Percentage%20Discount
+
+### Filter by plan
+GET http://localhost:5000/api/offer-management?plan=Growth
+
+### Filter by customer type
+GET http://localhost:5000/api/offer-management?customerType=Dealers
+
+### Reaching limit
+GET http://localhost:5000/api/offer-management/reaching-limit
+
+### Analytics
+GET http://localhost:5000/api/offer-management/analytics
+
+### Create offer
+POST http://localhost:5000/api/offer-management
+Content-Type: application/json
+
+{
+  "offer_name": "Festive Season Discount",
+  "offer_code": "GBU58NHR",
+  "description": "Short internal description of this campaign",
+  "offer_type": "Percentage Discount",
+  "discount_type": "Percentage",
+  "discount_value": 10,
+  "maximum_discount": 5000,
+  "applicable_plan": "All Plans",
+  "applicable_customer_type": "All Customers",
+  "applicable_dealer_id": null,
+  "branch": "Head Office",
+  "minimum_purchase_value": 5000,
+  "start_date": "2026-11-02",
+  "end_date": "2026-12-02",
+  "total_usage_limit": 100,
+  "per_customer_limit": 1,
+  "per_dealer_limit": 10,
+  "status": "Draft",
+  "selected_customer_ids": [],
+  "specific_products": [
+    "GoBill Billing",
+    "GoBill Inventory"
+  ]
+}
+
+### Get offer by ID
+GET http://localhost:5000/api/offer-management/1
+
+### Edit offer
+PUT http://localhost:5000/api/offer-management/1
+Content-Type: application/json
+
+{
+  "offer_name": "Festive Season Discount Updated",
+  "offer_code": "GBU58NHR",
+  "description": "Updated campaign description",
+  "offer_type": "Percentage Discount",
+  "discount_type": "Percentage",
+  "discount_value": 15,
+  "maximum_discount": 5000,
+  "applicable_plan": "All Plans",
+  "applicable_customer_type": "All Customers",
+  "applicable_dealer_id": null,
+  "branch": "Head Office",
+  "minimum_purchase_value": 5000,
+  "start_date": "2026-11-02",
+  "end_date": "2026-12-02",
+  "total_usage_limit": 100,
+  "per_customer_limit": 1,
+  "per_dealer_limit": 10,
+  "status": "Draft",
+  "selected_customer_ids": [],
+  "specific_products": []
+}
+
+### Duplicate offer
+POST http://localhost:5000/api/offer-management/1/duplicate
+
+### Pause offer
+PATCH http://localhost:5000/api/offer-management/1/status
+Content-Type: application/json
+
+{
+  "status": "Paused"
+}
+
+### Activate offer
+PATCH http://localhost:5000/api/offer-management/1/status
+Content-Type: application/json
+
+{
+  "status": "Active"
+}
+
+### Schedule offer
+PATCH http://localhost:5000/api/offer-management/1/status
+Content-Type: application/json
+
+{
+  "status": "Scheduled"
+}
+
+### Delete offer
+DELETE http://localhost:5000/api/offer-management/1
+
+### Export
+GET http://localhost:5000/api/offer-management/export
+
+@baseUrl = http://localhost:5000/api/dealer-referral-codes
+
+### Dropdowns
+GET {{baseUrl}}/dropdowns
+
+### Dashboard
+GET {{baseUrl}}/dashboard
+
+### Dealer Codes
+GET {{baseUrl}}/codes?type=Dealer
+
+### Referral Codes
+GET {{baseUrl}}/codes?type=Referral
+
+### Dealer Code Status Filter
+GET {{baseUrl}}/codes?type=Dealer&status=Active
+
+### Search
+GET {{baseUrl}}/codes?search=Balaji
+
+### Generate Dealer Code
+POST {{baseUrl}}/codes
+Content-Type: application/json
+
+{
+  "codeType": "Dealer",
+  "dealerId": null,
+  "customerId": 1,
+  "branch": "Mumbai HQ",
+  "status": "Generated"
+}
+
+### Generate Referral Code
+POST {{baseUrl}}/codes
+Content-Type: application/json
+
+{
+  "codeType": "Referral",
+  "referralId": null,
+  "branch": "Mumbai HQ",
+  "status": "Generated"
+}
+
+### View Code
+GET {{baseUrl}}/codes/1
+
+### Edit Dealer Code
+PUT {{baseUrl}}/codes/1
+Content-Type: application/json
+
+{
+  "dealerId": 1,
+  "customerId": 1,
+  "branch": "Pune",
+  "status": "Assigned"
+}
+
+### Edit Referral Code
+PUT {{baseUrl}}/codes/2
+Content-Type: application/json
+
+{
+  "referralId": 1,
+  "branch": "Bengaluru",
+  "status": "Assigned"
+}
+
+### Deactivate Code
+PATCH {{baseUrl}}/codes/1/status
+Content-Type: application/json
+
+{
+  "status": "Inactive"
+}
+
+### Regenerate Code
+POST {{baseUrl}}/codes/1/regenerate
+
+### Recent Activity
+GET {{baseUrl}}/activity
+
+### Commission Link
+GET {{baseUrl}}/commission-link
+
+### Export Dealer Codes
+GET {{baseUrl}}/codes/export?type=Dealer
+
+### Export Referral Codes
+GET {{baseUrl}}/codes/export?type=Referral
+
+@baseUrl = http://localhost:5000/api/tariff-plans
+
+### Dropdowns
+GET {{baseUrl}}/dropdowns
+
+### Dashboard
+GET {{baseUrl}}/dashboard
+
+### Plans
+GET {{baseUrl}}/plans
+
+### Plans - Search
+GET {{baseUrl}}/plans?search=Standard
+
+### Plans - Filter
+GET {{baseUrl}}/plans?plan_type=Standard&status=Active&billing_cycle=Monthly
+
+### Create Plan
+POST {{baseUrl}}/plans
+Content-Type: application/json
+
+{
+  "plan_name": "Premium Business",
+  "plan_code": "GB-PREM",
+  "description": "Premium Business Plan",
+  "plan_type": "Premium",
+  "billing_cycle": "Monthly",
+  "status": "Active",
+  "base_price": 3499,
+  "discount": 5,
+  "dealer_price": 2999,
+  "promotional_price": 0,
+  "custom_price": 0,
+  "validity_days": 30,
+  "renewal_period_days": 30,
+  "grace_period_days": 7,
+  "start_date": "2026-11-04",
+  "expiry_date": "2027-11-04",
+  "reminder_days": 7,
+  "auto_renewal": true,
+  "features": [
+    {
+      "module_name": "Sales / Billing",
+      "enabled": true,
+      "usage_limit": 100,
+      "user_limit": 1,
+      "document_limit": 100
+    },
+    {
+      "module_name": "Inventory",
+      "enabled": true,
+      "usage_limit": 200,
+      "user_limit": 1,
+      "document_limit": 0
+    },
+    {
+      "module_name": "Reports",
+      "enabled": true,
+      "usage_limit": 10,
+      "user_limit": 1,
+      "document_limit": 10
+    }
+  ]
+}
+
+### Get Plan Details
+GET {{baseUrl}}/plans/1
+
+### Update Plan
+PUT {{baseUrl}}/plans/1
+Content-Type: application/json
+
+{
+  "plan_name": "Standard Retail",
+  "plan_code": "GB-STD-M",
+  "description": "Standard Retail Plan",
+  "plan_type": "Standard",
+  "billing_cycle": "Monthly",
+  "status": "Active",
+  "base_price": 1499,
+  "discount": 10,
+  "dealer_price": 1199,
+  "promotional_price": 0,
+  "custom_price": 0,
+  "validity_days": 30,
+  "renewal_period_days": 30,
+  "grace_period_days": 7,
+  "start_date": "2026-11-04",
+  "expiry_date": "2027-11-04",
+  "reminder_days": 7,
+  "auto_renewal": true,
+  "features": [
+    {
+      "module_name": "Sales / Billing",
+      "enabled": true,
+      "usage_limit": 100,
+      "user_limit": 1,
+      "document_limit": 100
+    }
+  ]
+}
+
+### Duplicate Plan
+POST {{baseUrl}}/plans/1/duplicate
+Content-Type: application/json
+
+{
+  "plan_name": "Standard Retail Copy",
+  "plan_code": "GB-STD-COPY"
+}
+
+### Deactivate Plan
+PATCH {{baseUrl}}/plans/1/status
+Content-Type: application/json
+
+{
+  "status": "Inactive"
+}
+
+### Activate Plan
+PATCH {{baseUrl}}/plans/1/status
+Content-Type: application/json
+
+{
+  "status": "Active"
+}
+
+### Feature Matrix
+GET {{baseUrl}}/feature-matrix?plan_id=1
+
+### Update Feature Matrix
+PUT {{baseUrl}}/feature-matrix
+Content-Type: application/json
+
+{
+  "plan_id": 1,
+  "features": [
+    {
+      "module_name": "Sales / Billing",
+      "enabled": true,
+      "usage_limit": 100,
+      "user_limit": 1,
+      "document_limit": 100
+    },
+    {
+      "module_name": "Inventory",
+      "enabled": true,
+      "usage_limit": 200,
+      "user_limit": 1,
+      "document_limit": 0
+    },
+    {
+      "module_name": "Purchase",
+      "enabled": false,
+      "usage_limit": 0,
+      "user_limit": 0,
+      "document_limit": 0
+    }
+  ]
+}
+
+### Validity
+GET {{baseUrl}}/validity
+
+### Validity Filter
+GET {{baseUrl}}/validity?state=Expiring%20Soon
+
+### Update Validity
+PUT {{baseUrl}}/validity/1
+Content-Type: application/json
+
+{
+  "start_date": "2026-11-04",
+  "expiry_date": "2027-11-04",
+  "grace_period_days": 7,
+  "auto_renewal": true,
+  "reminder_days": 7
+}
+
+### Subscription Filters
+GET {{baseUrl}}/subscriptions/filters
+
+### Subscriptions
+GET {{baseUrl}}/subscriptions
+
+### Subscription Search
+GET {{baseUrl}}/subscriptions?search=Anand
+
+### Subscription Filter
+GET {{baseUrl}}/subscriptions?status=Active&dealer=Sri%20Balaji%20Systems&plan=Standard%20Retail&payment=Paid
+
+### Upgrade Subscription
+POST {{baseUrl}}/subscriptions/1/upgrade
+Content-Type: application/json
+
+{
+  "new_plan_id": 2
+}
+
+### Downgrade Subscription
+POST {{baseUrl}}/subscriptions/1/downgrade
+Content-Type: application/json
+
+{
+  "new_plan_id": 1
+}
+
+### Renew Subscription
+POST {{baseUrl}}/subscriptions/1/renew
+
+### Suspend Subscription
+PATCH {{baseUrl}}/subscriptions/1/suspend
+
+### Pricing
+GET {{baseUrl}}/pricing
+
+### Pricing Search
+GET {{baseUrl}}/pricing?search=Standard
+
+### Export Plans
+GET {{baseUrl}}/export/plans
+
+### Export Subscriptions
+GET {{baseUrl}}/export/subscriptions
+
+### customaddon.http
+
+@baseUrl = http://localhost:5000/api/customaddon
+
+1. GET ALL ADD-ONS
+
+GET {{baseUrl}/addons
+Content-Type: application/json
+
+2. GET ACTIVE ADD-ONS
+
+GET {{baseUrl}/addons?status=Active
+Content-Type: application/json
+
+
+### =====================================================
+### 3. GET SINGLE ADD-ON
+### =====================================================
+
+GET {{baseUrl}/addons/1
+Content-Type: application/json
+
+
+### =====================================================
+### 4. CREATE ADD-ON
+### Page: New Add-on
+### =====================================================
+
+POST {{baseUrl}/addons
+Content-Type: application/json
+
+{
+  "addon_name": "GST E-Invoice & IRN",
+  "addon_code": "ADD-GST-EINV",
+  "description": "Generates IRN and e-invoice.",
+  "category": "Compliance",
+  "version": "2.4.1",
+  "price": 1499,
+  "billing_type": "Monthly",
+  "validity_days": 365,
+  "status": "Active",
+  "start_date": "2026-11-10",
+  "expiry_date": "2027-11-10",
+  "features": [],
+  "plan_mapping": []
+}
+
+#5. CREATE ANOTHER ADD-ON
+
+POST {{baseUrl}}/addons
+Content-Type: application/json
+
+{
+  "addon_name": "WhatsApp Invoice Delivery",
+  "addon_code": "ADD-WA-SEND",
+  "description": "Sends invoices through WhatsApp.",
+  "category": "Communication",
+  "version": "1.9.0",
+  "price": 799,
+  "billing_type": "Monthly",
+  "validity_days": 365,
+  "status": "Active",
+  "start_date": "2026-11-10",
+  "expiry_date": "2027-11-10",
+  "features": [],
+  "plan_mapping": []
+}
+
+
+### =====================================================
+### 6. UPDATE ADD-ON
+### =====================================================
+
+PUT {{baseUrl}}/addons/1
+Content-Type: application/json
+
+{
+  "addon_name": "GST E-Invoice & IRN",
+  "addon_code": "ADD-GST-EINV",
+  "description": "Generates IRN and e-invoice.",
+  "category": "Compliance",
+  "version": "2.4.1",
+  "price": 1499,
+  "billing_type": "Monthly",
+  "validity_days": 365,
+  "status": "Active",
+  "start_date": "2026-11-10",
+  "expiry_date": "2027-11-10",
+  "features": [],
+  "plan_mapping": []
+}
+
+
+### =====================================================
+### 7. CHANGE ADD-ON STATUS
+### =====================================================
+
+PATCH {{baseUrl}}/addons/1/status
+Content-Type: application/json
+
+{
+  "status": "Inactive"
+}
+
+
+### =====================================================
+### 8. DELETE ADD-ON
+### =====================================================
+
+DELETE {{baseUrl}}/addons/1
+Content-Type: application/json
+
+
+### =====================================================
+### 9. GET ASSIGNMENTS
+### Page: Assignments
+### =====================================================
+
+GET {{baseUrl}}/assignments
+Content-Type: application/json
+
+### 10. GET ACTIVE/AVAILABLE ADD-ONS
+
+GET {{baseUrl}}/assignable-addons
+Content-Type: application/json
+
+### 11. ASSIGN ADD-ON
+### Page: Assign add-on
+
+POST {{baseUrl}}/assignments
+Content-Type: application/json
+
+{
+  "addon_id": 1,
+  "assigned_to": "Sunrise Traders",
+  "party_type": "Customer",
+  "assigned_date": "2026-11-10",
+  "activation_date": "2026-11-10",
+  "expiry_date": "2027-11-10"
+}
+
+### 12. GET SINGLE ASSIGNMENT
+
+GET {{baseUrl}}/assignments/1
+Content-Type: application/json
+
+### 13. DEACTIVATE ASSIGNMENT
+
+PATCH {{baseUrl}}/assignments/1/status
+Content-Type: application/json
+
+{
+  "status": "Inactive"
+}
+
+### 14. DELETE ASSIGNMENT
+
+DELETE {{baseUrl}}/assignments/1
+Content-Type: application/json
+
+### 15. GET REQUESTS
+### Page: Requests
+
+GET {{baseUrl}}/requests
+Content-Type: application/json
+
+### 16. CREATE ADD-ON REQUEST
+
+POST {{baseUrl}}/requests
+Content-Type: application/json
+
+{
+  "requested_by": "Priya Menon",
+  "customer_dealer": "Sunrise Traders",
+  "party_type": "Customer",
+  "addon_id": 1,
+  "description": "Need two-level discount approval for the branch managers.",
+  "requested_date": "2026-11-10",
+  "status": "Pending"
+}
+
+### 17. GET SINGLE REQUEST
+
+GET {{baseUrl}}/requests/1
+Content-Type: application/json
+
+### 18. APPROVE REQUEST
+
+PATCH {{baseUrl}}/requests/1/status
+Content-Type: application/json
+
+{
+  "status": "Approved"
+}
+
+### 19. REJECT REQUEST
+
+PATCH {{baseUrl}}/requests/1/status
+Content-Type: application/json
+
+{
+  "status": "Rejected"
+}
+
+### 20. DELETE REQUEST
+
+DELETE {{baseUrl}}/requests/1
+Content-Type: application/json
+
+@baseUrl = http://localhost:5000/api/audit-logs
+
+### FILTER DROPDOWNS
+
+GET {{baseUrl}}/filters
+
+### STATISTICS
+
+GET {{baseUrl}}/statistics
+
+### ALL AUDIT LOGS
+
+GET {{baseUrl}}
+
+### SEARCH
+
+GET {{baseUrl}}?search=Vikram
+
+### USER FILTER
+
+GET {{baseUrl}}?user=Vikram%20Nair
+
+### ROLE FILTER
+
+GET {{baseUrl}}?role=Manager
+
+### MODULE FILTER
+
+GET {{baseUrl}}?module=Custom%20Add-ons
+
+### ACTION FILTER
+
+GET {{baseUrl}}?action=Activate
+
+### STATUS FILTER
+
+GET {{baseUrl}}?status=Success
+
+### BRANCH FILTER
+
+GET {{baseUrl}}?branch=Pune%20Branch
+
+### DATE FILTER
+
+GET {{baseUrl}}?from=2026-11-01&to=2026-11-11
+
+### NEWEST FIRST
+
+GET {{baseUrl}}?sort=newest
+
+### OLDEST FIRST
+
+GET {{baseUrl}}?sort=oldest
+
+### COMBINED FILTER
+GET {{baseUrl}}?search=Vikram&role=Manager&module=Custom%20Add-ons&action=Activate&status=Success&branch=Pune%20Branch&from=2026-11-01&to=2026-11-11&sort=newest
+
+### VIEW
+GET {{baseUrl}}/1
+
+### EXPORT
+
+GET {{baseUrl}}/export
+
+### EXPORT WITH FILTER
+
+GET {{baseUrl}}/export?module=Custom%20Add-ons&status=Success
+
+@baseUrl = http://localhost:5000/api
+
+
+### GET NOTIFICATIONS
+GET {{baseUrl}}/notifications
+
+
+### GET FILTER OPTIONS
+GET {{baseUrl}}/notifications/filters
+
+
+### GET ALL NOTIFICATIONS
+GET {{baseUrl}}/notifications?module=All&channel=All&status=All
+
+
+### GET UNREAD
+GET {{baseUrl}}/notifications?module=All&channel=All&status=Unread
+
+
+### GET READ
+GET {{baseUrl}}/notifications?module=All&channel=All&status=Read
+
+
+### GET SALES
+GET {{baseUrl}}/notifications?module=Sales&channel=All&status=All
+
+
+### GET PURCHASE
+GET {{baseUrl}}/notifications?module=Purchase&channel=All&status=All
+
+
+### GET INVENTORY
+GET {{baseUrl}}/notifications?module=Inventory&channel=All&status=All
+
+
+### GET ACCOUNTS
+GET {{baseUrl}}/notifications?module=Accounts&channel=All&status=All
+
+
+### GET WARRANTY
+GET {{baseUrl}}/notifications?module=Warranty&channel=All&status=All
+
+
+### GET SERVICE
+GET {{baseUrl}}/notifications?module=Service&channel=All&status=All
+
+
+### GET PRODUCTION
+GET {{baseUrl}}/notifications?module=Production&channel=All&status=All
+
+
+### GET RETAILER
+GET {{baseUrl}}/notifications?module=Retailer&channel=All&status=All
+
+
+### GET VENDOR
+GET {{baseUrl}}/notifications?module=Vendor&channel=All&status=All
+
+
+### GET SYSTEM ALERTS
+GET {{baseUrl}}/notifications?module=System%20Alerts&channel=All&status=All
+
+
+### GET IN-APP
+GET {{baseUrl}}/notifications?module=All&channel=In-App&status=All
+
+
+### GET EMAIL
+GET {{baseUrl}}/notifications?module=All&channel=Email&status=All
+
+
+### GET SMS
+GET {{baseUrl}}/notifications?module=All&channel=SMS&status=All
+
+
+### GET WHATSAPP
+GET {{baseUrl}}/notifications?module=All&channel=WhatsApp&status=All
+
+
+### GET PUSH
+GET {{baseUrl}}/notifications?module=All&channel=Push&status=All
+
+
+### CREATE NOTIFICATION
+POST {{baseUrl}}/notifications
+Content-Type: application/json
+
+{
+  "module": "System Alerts",
+  "channel": "In-App",
+  "type": "Info",
+  "recipient": "user",
+  "title": "Test Notification",
+  "message": "This is a test notification"
+}
+
+
+### GET SINGLE NOTIFICATION
+GET {{baseUrl}}/notifications/1
+
+
+### MARK AS READ
+PATCH {{baseUrl}}/notifications/1/read
+
+
+### MARK ALL AS READ
+PATCH {{baseUrl}}/notifications/read-all
+
+
+### DELETE NOTIFICATION
+DELETE {{baseUrl}}/notifications/1
+
+
+### GET STATISTICS
+GET {{baseUrl}}/notifications/statistics
+
+
+### GET HISTORY
+GET {{baseUrl}}/notifications/history
+
+
+### HISTORY - ALL
+GET {{baseUrl}}/notifications/history?module=All&channel=All&status=All
+
+
+### HISTORY - QUEUED
+GET {{baseUrl}}/notifications/history?module=All&channel=All&status=Queued
+
+
+### HISTORY - SENT
+GET {{baseUrl}}/notifications/history?module=All&channel=All&status=Sent
+
+
+### HISTORY - DELIVERED
+GET {{baseUrl}}/notifications/history?module=All&channel=All&status=Delivered
+
+
+### HISTORY - READ
+GET {{baseUrl}}/notifications/history?module=All&channel=All&status=Read
+
+
+### HISTORY - FAILED
+GET {{baseUrl}}/notifications/history?module=All&channel=All&status=Failed
+
+
+### EXPORT HISTORY
+GET {{baseUrl}}/notifications/history/export
+
+### NOTIFICATION - CREATE TEMPLATE
+
+POST {{baseUrl}}/notifications/templates
+Content-Type: application/json
+
+{
+  "name": "Sales Invoice Created",
+  "module": "Sales",
+  "channel": "Email",
+  "subject": "Sales Invoice Created",
+  "body": "Invoice generated"
+}
+
+### NOTIFICATION - CREATE ANNOUNCEMENT
+
+POST {{baseUrl}}/notifications/announcements
+Content-Type: application/json
+
+{
+  "title": "System Maintenance",
+  "body": "System maintenance will be performed tonight.",
+  "audience": "Everyone",
+  "status": "Draft",
+  "publish_at": null,
+  "expire_at": null
+}
+
+### NOTIFICATION - CREATE SCHEDULE
+
+POST {{baseUrl}}/notifications/schedules
+Content-Type: application/json
+
+{
+  "name": "Daily Sales Notification",
+  "template": "Sales Invoice Created",
+  "channel": "Email",
+  "recipients": "accounts@company.com",
+  "repeat": "One time",
+  "run_at": "2026-11-13T15:30:00",
+  "active": true
+}
+
+@baseUrl = http://localhost:5000/api/branches
+
+
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "branch_name": "Chennai Branch",
+  "branch_code": "CHN001",
+  "status": "Active",
+  "mobile": "9876543210",
+  "email": "chennai@example.com",
+  "gst_number": "33ABCDE1234F1Z5",
+  "warehouse": "Chennai Warehouse",
+  "branch_manager": "Ravi Kumar",
+  "address": "Chennai, Tamil Nadu"
+}
+
+###
+
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "branch_name": "Coimbatore Branch",
+  "branch_code": "CBE001",
+  "status": "Active",
+  "mobile": "9876501234",
+  "email": "coimbatore@example.com",
+  "gst_number": "33XYZAB5678C1Z2",
+  "warehouse": "Coimbatore Warehouse",
+  "branch_manager": "Suresh Kumar",
+  "address": "Coimbatore, Tamil Nadu"
+}
+
+###
+
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "branch_name": "Madurai Branch",
+  "branch_code": "MDU001",
+  "status": "Inactive",
+  "mobile": "9876512345",
+  "email": "madurai@example.com",
+  "gst_number": "33LMNOP9012D1Z3",
+  "warehouse": "Madurai Warehouse",
+  "branch_manager": "Arun Kumar",
+  "address": "Madurai, Tamil Nadu"
+}
+
+###
+
+GET {{baseUrl}}
+
+###
+
+GET {{baseUrl}}?status=Active
+
+###
+
+GET {{baseUrl}}?status=Inactive
+
+###
+
+GET {{baseUrl}}?search=Chennai
+
+###
+
+GET {{baseUrl}}?search=Chennai&status=Active
+
+###
+
+GET {{baseUrl}}/1
+
+###
+
+PUT {{baseUrl}}/1
+Content-Type: application/json
+
+{
+  "branch_name": "Chennai Main Branch",
+  "branch_code": "CHN001",
+  "status": "Active",
+  "mobile": "9876543210",
+  "email": "chennai.main@example.com",
+  "gst_number": "33ABCDE1234F1Z5",
+  "warehouse": "Chennai Main Warehouse",
+  "branch_manager": "Ravi Kumar",
+  "address": "Chennai, Tamil Nadu"
+}
+
+###
+
+DELETE {{baseUrl}}/3
+
+@baseUrl = http://localhost:5000/api
+
+### Get branches for dropdown
+GET {{baseUrl}}/users/branches
+
+### Get users
+GET {{baseUrl}}/users
+
+### Search users
+GET {{baseUrl}}/users?search=arun
+
+### Filter role
+GET {{baseUrl}}/users?role=Sales
+
+### Filter branch
+GET {{baseUrl}}/users?branch_id=1
+
+### Filter status
+GET {{baseUrl}}/users?status=Active
+
+### Create user
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "employee_id": "EMP-1001",
+  "user_name": "Arun Kumar",
+  "login_id": "arun",
+  "password": "123456",
+  "role": "Sales",
+  "department": "Sales",
+  "mobile": "9876543210",
+  "email": "arun@example.com",
+  "branch_name": "Coimbatore Branch",
+  "profile_photo_url": "",
+  "status": "Active"
+}
+
+### Update user
+PUT {{baseUrl}}/users/1
+Content-Type: application/json
+
+{
+  "employee_id": "EMP-1001",
+  "user_name": "Arun Kumar",
+  "login_id": "arun",
+  "password": "123456",
+  "role": "Sales",
+  "department": "Sales",
+  "mobile": "9876543210",
+  "email": "arun@example.com",
+  "branch_name": "Coimbatore Branch",
+  "profile_photo_url": "",
+  "status": "Active"
+}
+
+### Delete user
+DELETE {{baseUrl}}/users/1

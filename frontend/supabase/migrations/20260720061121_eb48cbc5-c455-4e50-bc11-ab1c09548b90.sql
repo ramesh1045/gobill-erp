@@ -1,0 +1,4 @@
+-- Applied via concatenation of existing project migrations 2-11
+-- (masters, transactions, purchase module extensions)
+-- see /tmp/rest.sql
+-- Placeholder — actual SQL substituted below

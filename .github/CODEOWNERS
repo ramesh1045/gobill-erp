@@ -1,0 +1,4 @@
+# Every change to main needs approval from the repository owner.
+# With "Require review from Code Owners" on the main branch rule, a pull
+# request into main cannot merge until @ramesh1045 approves it.
+* @ramesh1045

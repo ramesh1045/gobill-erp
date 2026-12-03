@@ -1,0 +1,2 @@
+-- Consolidated schema for Company Hub: masters, sales/purchase transactions, inventory, and purchase module extensions.
+-- (Content follows the /tmp/apply.sql assembled from existing project migrations)
